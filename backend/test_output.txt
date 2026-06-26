@@ -1,0 +1,108 @@
+
+> backend@1.0.0 test
+> jest
+
+FAIL tests/cases/cases.test.ts
+  ΓùÅ Console
+
+    console.log
+      [dotenv@17.3.1] injecting env (7) from .env -- tip: ≡ƒöÉ encrypt with Dotenvx: https://dotenvx.com
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+  ΓùÅ Phase 3 Functional Testing: Case Management Module (RBAC) ΓÇ║ should block Client from creating a case (RBAC enforcement)
+
+    AggregateError:
+
+
+  ΓùÅ Phase 3 Functional Testing: Case Management Module (RBAC) ΓÇ║ should allow Admin to create a case
+
+    AggregateError:
+
+
+  ΓùÅ Phase 3 Functional Testing: Case Management Module (RBAC) ΓÇ║ should restrict unauthenticated routes completely
+
+    AggregateError:
+
+
+
+  ΓùÅ Test suite failed to run
+
+    EntityMetadataNotFoundError: No metadata for "Case" was found.
+
+      at DataSource.getMetadata (src/data-source/DataSource.ts:451:30)
+      at Repository.get metadata [as metadata] (src/repository/Repository.ts:54:40)
+      at Repository.delete (src/repository/Repository.ts:420:41)
+      at Object.<anonymous> (tests/cases/cases.test.ts:35:26)
+
+FAIL tests/auth/auth.test.ts
+  ΓùÅ Console
+
+    console.log
+      [dotenv@17.3.1] injecting env (7) from .env -- tip: ΓÜÖ∩╕Å  enable debug logging with { debug: true }
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+  ΓùÅ Phase 3 Functional Testing: Authentication Module ΓÇ║ should successfully register a new user
+
+    AggregateError:
+
+
+  ΓùÅ Phase 3 Functional Testing: Authentication Module ΓÇ║ should prevent registration of existing user
+
+    AggregateError:
+
+
+  ΓùÅ Phase 3 Functional Testing: Authentication Module ΓÇ║ should login and return a JWT token
+
+    AggregateError:
+
+
+  ΓùÅ Phase 3 Functional Testing: Authentication Module ΓÇ║ should simulate failed login with bad credentials
+
+    AggregateError:
+
+
+
+  ΓùÅ Test suite failed to run
+
+    EntityMetadataNotFoundError: No metadata for "User" was found.
+
+      at DataSource.getMetadata (src/data-source/DataSource.ts:451:30)
+      at Repository.get metadata [as metadata] (src/repository/Repository.ts:54:40)
+      at Repository.delete (src/repository/Repository.ts:420:41)
+      at Object.<anonymous> (tests/auth/auth.test.ts:18:26)
+
+FAIL tests/documents/documents.test.ts
+  ΓùÅ Console
+
+    console.log
+      [dotenv@17.3.1] injecting env (7) from .env -- tip: ΓÜí∩╕Å secrets for agents: https://dotenvx.com/as2
+
+      at _log (node_modules/dotenv/lib/main.js:139:11)
+
+  ΓùÅ Phase 3 Functional Testing: Document Management Module (Integrity check) ΓÇ║ should upload a document and successfully generate a SHA-256 hash
+
+    AggregateError:
+
+
+  ΓùÅ Phase 3 Functional Testing: Document Management Module (Integrity check) ΓÇ║ should retrieve documents for a specific case
+
+    AggregateError:
+
+
+
+  ΓùÅ Test suite failed to run
+
+    EntityMetadataNotFoundError: No metadata for "Document" was found.
+
+      at DataSource.getMetadata (src/data-source/DataSource.ts:451:30)
+      at Repository.get metadata [as metadata] (src/repository/Repository.ts:54:40)
+      at Repository.delete (src/repository/Repository.ts:420:41)
+      at Object.<anonymous> (tests/documents/documents.test.ts:41:25)
+
+Test Suites: 3 failed, 3 total
+Tests:       9 failed, 9 total
+Snapshots:   0 total
+Time:        5.793 s
+Ran all test suites.

@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: security_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: secure_legal_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: security_backend
+    ports:
+      - "3000:3000"
+    environment:
+      WAIT_HOSTS: db:5432
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: admin
+      DB_NAME: secure_legal_db
+      JWT_SECRET: super_secret_jwt_key_for_legal_app
+    depends_on:
+      - db
+    volumes:
+      - ./uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: security_frontend
+    ports:
+      - "5173:80" # Map localhost:5173 to Nginx port 80
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
